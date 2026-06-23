@@ -153,12 +153,14 @@ $$---------------------------------$$
 
 🚀 How to Run the Project
 
-Clone this repository to your local machine.
+1- Download Pv Projects.zip
 
-Open MATLAB and navigate to the folder containing SolarSizer.m.
+2- Unzip the file
 
-Click Run or type SolarSizer in the Command Window.
+3- Open MATLAB and navigate to the folder containing SolarSizer.m.
 
-Follow the on-screen prompts to input your customer's requirements (Desired Amperes, Run Time, System Voltage, Panel Rating).
+4- Click Run or type SolarSizer in the Command Window.
 
-The script will output a clean, formatted "System Requirements" report.
+5- Follow the on-screen prompts to input your customer's requirements (Desired Amperes, Run Time, System Voltage, Panel Rating).
+
+6- The script will output a clean, formatted "System Requirements" report.
