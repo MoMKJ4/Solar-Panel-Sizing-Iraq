@@ -161,6 +161,6 @@ $$---------------------------------$$
 
 4- Click Run or type SolarSizer in the Command Window.
 
-5- Follow the on-screen prompts to input your customer's requirements (Desired Amperes, Run Time, System Voltage, Panel Rating).
+5- Follow the on-screen prompts (Command Window) to input your customer's requirements (Desired Amperes, Run Time, System Voltage, Panel Rating).
 
 6- The script will output a clean, formatted "System Requirements" report.
