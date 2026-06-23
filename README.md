@@ -56,11 +56,15 @@ Final Panel Count: Must be perfectly symmetrical.
 
 $$Adjusted Total Panels = Panels in Series \times Strings in Parallel$$
 
+$$---------------------------------$$
+
 5. Battery Bank Sizing
 
 Batteries are measured in Amp-hours (Ah). We must account for the System Voltage, Days of Autonomy (how many days the system runs without sun), Depth of Discharge (DoD - to prevent battery damage), and Inverter Efficiency (usually 85%).
 
 $$Battery Capacity (Ah) = \frac{Total Daily Energy \times Days of Autonomy}{System Voltage \times DoD \times Efficiency}$$
+
+$$---------------------------------$$
 
 💻 MATLAB Code Implementation
 
@@ -70,24 +74,33 @@ Constants Definition
 
 At the top of the script, we define our constants based on standard Iraqi conditions and electrical safety rules:
 
-grid_voltage = 220;            % Standard AC Voltage
-psh = 5;                       % Peak Sun Hours
-system_loss_factor = 1.3;      % 30% loss from heat/dust
-inverter_margin = 1.25;        % 25% safety margin
-dod = 0.6;                     % 60% Depth of discharge limit
-inv_efficiency = 0.85;         % 85% conversion efficiency
+grid_voltage = 220;                    % Standard AC Voltage
+
+psh = 5;                       % (Peak Sun Hours)
+
+system_loss_factor = 1.3;      % (30% loss from heat/dust)
+
+inverter_margin = 1.25;        % (25% safety margin)
+
+dod = 0.6;                     % (60% Depth of discharge limit)
+
+inv_efficiency = 0.85;         % (85% conversion efficiency)
 
 
+$$---------------------------------$$
 
 
 1. Load Translation
 
 Translating customer inputs (desired_amps, run_hours) into physical energy metrics.
 
+
 total_watts = desired_amps * grid_voltage;          % Calculates Power (W)
+
 daily_energy_wh = total_watts * run_hours;          % Calculates Energy (Wh)
 
 
+$$---------------------------------$$
 
 
 2. Inverter Sizing
@@ -97,6 +110,7 @@ Applying the safety margin variable to the total watts.
 inverter_size_w = total_watts * inverter_margin; 
 
 
+$$---------------------------------$$
 
 
 3 & 4. Panel Sizing and Wiring Logic
@@ -104,20 +118,27 @@ inverter_size_w = total_watts * inverter_margin;
 Using MATLAB's ceil() function to ensure we always round up to the nearest whole panel (you cannot buy a fraction of a solar panel). We use max(1, ...) to ensure a string always has at least one panel.
 
 % Calculate raw count
+
 energy_needed_pv = daily_energy_wh * system_loss_factor;
+
 total_wp_needed = energy_needed_pv / psh;
+
 raw_num_panels = ceil(total_wp_needed / panel_rating); 
 
 % Calculate Series configuration
+
 panels_in_series = max(1, ceil(sys_voltage / panel_voltage));
 
 % Calculate Parallel configuration
+
 strings_in_parallel = ceil(raw_num_panels / panels_in_series);
 
 % Final symmetrical array
+
 adjusted_total_panels = panels_in_series * strings_in_parallel;
 
 
+$$---------------------------------$$
 
 
 5. Battery Sizing
@@ -127,6 +148,7 @@ Applying the long division formula accurately using brackets to ensure the denom
 battery_capacity_ah = (daily_energy_wh * days_autonomy) / (sys_voltage * dod * inv_efficiency);
 
 
+$$---------------------------------$$
 
 
 🚀 How to Run the Project
