@@ -131,9 +131,13 @@ $$--$$
 
 panels_in_series = max(1, ceil(sys_voltage / panel_voltage));
 
+$$--$$
+
 % Calculate Parallel configuration
 
 strings_in_parallel = ceil(raw_num_panels / panels_in_series);
+
+$$--$$
 
 % Final symmetrical array
 
