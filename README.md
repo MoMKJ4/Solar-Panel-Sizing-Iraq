@@ -124,6 +124,7 @@ energy_needed_pv = daily_energy_wh * system_loss_factor;
 total_wp_needed = energy_needed_pv / psh;
 
 raw_num_panels = ceil(total_wp_needed / panel_rating); 
+
 $$--$$
 
 % Calculate Series configuration
